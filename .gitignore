@@ -10,6 +10,7 @@ config.json
 /client/llfcchat/bin/llfcchat.exe
 /client/llfcchat/bin/llfcchat.ilk
 /client/llfcchat/bin/llfcchat.pdb
+/client/llfcchat/bin/llfcchat
 /client/llfcchat/llfcchat.qtvscr
 /client/llfcchat/llfcchat.sln
 /client/llfcchat/llfcchat.vcxproj
@@ -28,6 +29,8 @@ config.json
 /client/llfcchat/ui_mainwindow.h
 /client/llfcchat/ui_registerdialog.h
 /client/llfcchat/ui_resetdialog.h
+/client/llfcchat/build
+
 ui_*.h
 /server/VarifyServer/.idea/*.iml
 /server/VarifyServer/.idea

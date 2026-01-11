@@ -6,13 +6,14 @@
 #include <QRegExp>
 #include <QRegularExpression>
 #include <QPainter>
+#include <QPainterPath>
 #include "filetcpmgr.h"
 
 LoginDialog::LoginDialog(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::LoginDialog)
 {
-    ui->setupUi(this);
+    ui->setupUi(this);//加载设计师画好的界面
     connect(ui->reg_btn, &QPushButton::clicked, this, &LoginDialog::switchRegister);
     ui->forget_label->SetState("normal","hover","","selected","selected_hover","");
     ui->forget_label->setCursor(Qt::PointingHandCursor);
@@ -20,13 +21,13 @@ LoginDialog::LoginDialog(QWidget *parent) :
     initHttpHandlers();
     //连接登录回包信号
     connect(HttpMgr::GetInstance().get(), &HttpMgr::sig_login_mod_finish, this,
-            &LoginDialog::slot_login_mod_finish);
+            &LoginDialog::slot_login_mod_finish);//登录完成
     //连接tcp连接请求的信号和槽函数
-    connect(this, &LoginDialog::sig_connect_tcp, TcpMgr::GetInstance().get(), &TcpMgr::slot_tcp_connect);
+    connect(this, &LoginDialog::sig_connect_tcp, TcpMgr::GetInstance().get(), &TcpMgr::slot_tcp_connect);//请求连接
     //连接tcp管理者发出的连接成功信号
-    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_con_success, this, &LoginDialog::slot_tcp_con_finish);
+    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_con_success, this, &LoginDialog::slot_tcp_con_finish);//连接成功
     //连接tcp管理者发出的登陆失败信号
-    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_login_failed, this, &LoginDialog::slot_login_failed);
+    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_login_failed, this, &LoginDialog::slot_login_failed);//登录失败
 
     //连接tcp连接资源服务器请求的信号和槽函数
     connect(this, &LoginDialog::sig_connect_res_server,

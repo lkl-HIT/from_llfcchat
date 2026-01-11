@@ -4,7 +4,7 @@
 #include <QWidget>
 #include "userdata.h"
 #include <QMap>
-#include "chatitembase.h"
+#include "ChatItemBase.h"
 
 namespace Ui {
 class ChatPage;
@@ -30,9 +30,9 @@ private slots:
 
     void on_receive_btn_clicked();
 
-    //½ÓÊÕPictureBubble´«»ØÀ´µÄÔİÍ£ĞÅºÅ
+    //ï¿½ï¿½ï¿½ï¿½PictureBubbleï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½Åºï¿½
     void on_clicked_paused(QString unique_name, TransferType transfer_type);
-    //½ÓÊÕPictureBubble´«»ØÀ´µÄ¼ÌĞøĞÅºÅ
+    //ï¿½ï¿½ï¿½ï¿½PictureBubbleï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Åºï¿½
     void on_clicked_resume(QString unique_name, TransferType transfer_type);
 
 private:
@@ -40,9 +40,9 @@ private:
     Ui::ChatPage *ui;
     std::shared_ptr<ChatThreadData> _chat_data;
     QMap<QString, QWidget*>  _bubble_map;
-    //¹ÜÀíÎ´»Ø¸´ÁÄÌìĞÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½Î´ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
     QHash<QString, ChatItemBase*> _unrsp_item_map;
-    //¹ÜÀíÒÑ¾­»Ø¸´µÄÏûÏ¢
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
     QHash<qint64, ChatItemBase*> _base_item_map;
 };
 

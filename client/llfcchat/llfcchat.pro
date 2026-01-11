@@ -9,6 +9,10 @@ QT       += core gui network
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 TARGET = llfcchat
+MOC_DIR     = ./build/moc
+RCC_DIR     = ./build/rcc
+UI_DIR      = ./build/ui
+OBJECTS_DIR = ./build/obj
 TEMPLATE = app
 RC_ICONS = icon.ico
 DESTDIR = ./bin
@@ -44,6 +48,7 @@ SOURCES += \
         chatuserwid.cpp \
         clickedbtn.cpp \
         clickedlabel.cpp \
+        ClickableLabel.cpp \
         clickedoncelabel.cpp \
         contactuserlist.cpp \
         conuseritem.cpp \
@@ -95,6 +100,7 @@ HEADERS += \
         chatuserwid.h \
         clickedbtn.h \
         clickedlabel.h \
+        ClickableLabel.h \
         clickedoncelabel.h \
         contactuserlist.h \
         conuseritem.h \
@@ -209,48 +215,100 @@ DISTFILES += \
     res/voice_chat_normal.png \
     res/voice_chat_press.png
 
-CONFIG(debug, debug|release) {
-        #debug
-    message("debug mode")
-    #指定要拷贝的文件目录为工程目录下release目录下的所有dll、lib文件，例如工程目录在D:\QT\Test
-    #PWD就为D:/QT/Test，DllFile = D:/QT/Test/release/*.dll
-    TargetConfig = $${PWD}/config.ini
-    #将输入目录中的"/"替换为"\"
-    TargetConfig = $$replace(TargetConfig, /, \\)
-    #将输出目录中的"/"替换为"\"
-    OutputDir =  $${OUT_PWD}/$${DESTDIR}
-    OutputDir = $$replace(OutputDir, /, \\)
-    //执行copy命令
-    QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\" &
+#跨平台替换写法
 
-    # 首先，定义static文件夹的路径
-    StaticDir = $${PWD}/static
-    # 将路径中的"/"替换为"\"
-    StaticDir = $$replace(StaticDir, /, \\)
-    #message($${StaticDir})
-    # 使用xcopy命令拷贝文件夹，/E表示拷贝子目录及其内容，包括空目录。/I表示如果目标不存在则创建目录。/Y表示覆盖现有文件而不提示。
-     QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
-}else{
-      #release
-    message("release mode")
-    #指定要拷贝的文件目录为工程目录下release目录下的所有dll、lib文件，例如工程目录在D:\QT\Test
-    #PWD就为D:/QT/Test，DllFile = D:/QT/Test/release/*.dll
-    TargetConfig = $${PWD}/config.ini
-    #将输入目录中的"/"替换为"\"
-    TargetConfig = $$replace(TargetConfig, /, \\)
-    #将输出目录中的"/"替换为"\"
-    OutputDir =  $${OUT_PWD}/$${DESTDIR}
-    OutputDir = $$replace(OutputDir, /, \\)
-    //执行copy命令
-    QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\"
 
-    # 首先，定义static文件夹的路径
-    StaticDir = $${PWD}/static
-    # 将路径中的"/"替换为"\"
+#CONFIG(debug, debug|release) {
+#        #debug
+#    message("debug mode")
+#    #指定要拷贝的文件目录为工程目录下release目录下的所有dll、lib文件，例如工程目录在D:\QT\Test
+#    #PWD就为D:/QT/Test，DllFile = D:/QT/Test/release/*.dll
+#    TargetConfig = $${PWD}/config.ini
+#    #将输入目录中的"/"替换为"\"
+#    TargetConfig = $$replace(TargetConfig, /, \\)
+#    #将输出目录中的"/"替换为"\"
+#    OutputDir =  $${OUT_PWD}/$${DESTDIR}
+#    OutputDir = $$replace(OutputDir, /, \\)
+#    //执行copy命令
+#    QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\" &
+#
+#    # 首先，定义static文件夹的路径
+#    StaticDir = $${PWD}/static
+#    # 将路径中的"/"替换为"\"
+#    StaticDir = $$replace(StaticDir, /, \\)
+#    #message($${StaticDir})
+#    # 使用xcopy命令拷贝文件夹，/E表示拷贝子目录及其内容，包括空目录。/I表示如果目标不存在则创建目录。/Y表示覆盖现有文件而不提示。
+#     QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
+#}else{
+#      #release
+#    message("release mode")
+#    #指定要拷贝的文件目录为工程目录下release目录下的所有dll、lib文件，例如工程目录在D:\QT\Test
+#    #PWD就为D:/QT/Test，DllFile = D:/QT/Test/release/*.dll
+#    TargetConfig = $${PWD}/config.ini
+#    #将输入目录中的"/"替换为"\"
+#    TargetConfig = $$replace(TargetConfig, /, \\)
+#    #将输出目录中的"/"替换为"\"
+#    OutputDir =  $${OUT_PWD}/$${DESTDIR}
+#    OutputDir = $$replace(OutputDir, /, \\)
+#    //执行copy命令
+#    QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\"
+#
+#    # 首先，定义static文件夹的路径
+#    StaticDir = $${PWD}/static
+#    # 将路径中的"/"替换为"\"
+#    StaticDir = $$replace(StaticDir, /, \\)
+#    #message($${StaticDir})
+#    # 使用xcopy命令拷贝文件夹，/E表示拷贝子目录及其内容，包括空目录。/I表示如果目标不存在则创建目录。/Y表示覆盖现有文件而不提示。
+#     QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
+#}
+#
+#win32-msvc*:QMAKE_CXXFLAGS += /wd"4819" /utf-8
+
+
+# ------- 替换开始 (约第212行起) -------
+
+# 定义输出目录 (Linux/Windows 通用)
+OutputDir = $$OUT_PWD/$$DESTDIR
+
+# === Windows 平台构建脚本 ===
+win32 {
+    # 转换路径分隔符为 Windows 格式
+    OutputDir = $$replace(OutputDir, /, \\)
+    TargetConfig = $$PWD/config.ini
+    TargetConfig = $$replace(TargetConfig, /, \\)
+    StaticDir = $$PWD/static
     StaticDir = $$replace(StaticDir, /, \\)
-    #message($${StaticDir})
-    # 使用xcopy命令拷贝文件夹，/E表示拷贝子目录及其内容，包括空目录。/I表示如果目标不存在则创建目录。/Y表示覆盖现有文件而不提示。
-     QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
+
+    CONFIG(debug, debug|release) {
+        # Debug 模式
+        message("Windows Debug Mode")
+        QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\" &
+        QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
+    } else {
+        # Release 模式
+        message("Windows Release Mode")
+        QMAKE_POST_LINK += copy /Y \"$$TargetConfig\" \"$$OutputDir\" &
+        QMAKE_POST_LINK += xcopy /Y /E /I \"$$StaticDir\" \"$$OutputDir\\static\\\"
+    }
+    
+    # MSVC 特定配置
+    win32-msvc*:QMAKE_CXXFLAGS += /wd"4819" /utf-8
 }
 
-win32-msvc*:QMAKE_CXXFLAGS += /wd"4819" /utf-8
+# === Linux/Unix 平台构建脚本 ===
+unix:!macx {
+    message("Linux/Unix Build Mode")
+    
+    # 1. 复制 config.ini
+    # $$escape_expand(\n\t) 用于在 Makefile 中正确换行
+    TargetConfig = $$PWD/config.ini
+    QMAKE_POST_LINK += cp -f $$TargetConfig $$OutputDir $$escape_expand(\n\t)
+
+    # 2. 复制 static 资源目录
+    StaticDir = $$PWD/static
+    # 先确保 static 目录存在，再复制内容
+    QMAKE_POST_LINK += mkdir -p $$OutputDir/static $$escape_expand(\n\t)
+    QMAKE_POST_LINK += cp -r $$StaticDir/* $$OutputDir/static/ $$escape_expand(\n\t)
+}
+
+# ------- 替换结束 -------

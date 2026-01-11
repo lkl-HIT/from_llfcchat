@@ -20,7 +20,7 @@
 #include "usermgr.h"
 #include <QTimer>
 #include <QStandardPaths>
-#include "FileTcpMgr.h"
+#include "filetcpmgr.h"
 
 ChatDialog::ChatDialog(QWidget* parent) :
 	QDialog(parent),
