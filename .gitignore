@@ -38,3 +38,6 @@ ui_*.h
 /client/llfcchat/llfcchat.pro.user.92bdd7d
 client/llfcchat/release/
 
+/playground/bin
+/playground/build
+

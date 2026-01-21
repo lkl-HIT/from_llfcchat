@@ -4,9 +4,15 @@
 #include "global.h"
 #include "tcpmgr.h"
 #include "filetcpmgr.h"
+#include <QTextCodec>
+
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+
+    // 设置编码为 UTF-8
+    QTextCodec *codec = QTextCodec::codecForName("UTF-8");
+    QTextCodec::setCodecForLocale(codec);
 
     QFile qss(":/style/stylesheet.qss");
 

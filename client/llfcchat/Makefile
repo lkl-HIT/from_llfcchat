@@ -1281,6 +1281,9 @@ build/obj/applyfriend.o: applyfriend.cpp applyfriend.h \
 		friendlabel.h \
 		userdata.h \
 		build/ui/ui_applyfriend.h \
+		clickedbtn.h \
+		clickedoncelabel.h \
+		customizeedit.h \
 		usermgr.h \
 		singleton.h \
 		tcpmgr.h
@@ -1290,7 +1293,8 @@ build/obj/applyfrienditem.o: applyfrienditem.cpp applyfrienditem.h \
 		listitembase.h \
 		global.h \
 		userdata.h \
-		build/ui/ui_applyfrienditem.h
+		build/ui/ui_applyfrienditem.h \
+		clickedbtn.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/applyfrienditem.o applyfrienditem.cpp
 
 build/obj/applyfriendlist.o: applyfriendlist.cpp applyfriendlist.h \
@@ -1304,6 +1308,7 @@ build/obj/applyfriendpage.o: applyfriendpage.cpp applyfriendpage.h \
 		applyfrienditem.h \
 		listitembase.h \
 		build/ui/ui_applyfriendpage.h \
+		applyfriendlist.h \
 		authenfriend.h \
 		clickedlabel.h \
 		friendlabel.h \
@@ -1319,6 +1324,9 @@ build/obj/authenfriend.o: authenfriend.cpp authenfriend.h \
 		friendlabel.h \
 		userdata.h \
 		build/ui/ui_authenfriend.h \
+		clickedbtn.h \
+		clickedoncelabel.h \
+		customizeedit.h \
 		usermgr.h \
 		singleton.h \
 		tcpmgr.h
@@ -1331,15 +1339,24 @@ build/obj/chatdialog.o: chatdialog.cpp chatdialog.h \
 		userdata.h \
 		loadingdlg.h \
 		build/ui/ui_chatdialog.h \
-		chatuserwid.h \
+		applyfriendpage.h \
+		applyfrienditem.h \
 		listitembase.h \
+		chatpage.h \
 		ChatItemBase.h \
+		contactuserlist.h \
+		friendinfopage.h \
+		userinfopage.h \
+		chatuserlist.h \
+		clickedbtn.h \
+		customizeedit.h \
+		searchlist.h \
+		chatuserwid.h \
 		TextBubble.h \
 		BubbleFrame.h \
 		PictureBubble.h \
 		ClickableLabel.h \
 		MessageTextEdit.h \
-		chatuserlist.h \
 		grouptipitem.h \
 		invaliditem.h \
 		conuseritem.h \
@@ -1355,6 +1372,10 @@ build/obj/chatpage.o: chatpage.cpp chatpage.h \
 		global.h \
 		ChatItemBase.h \
 		build/ui/ui_chatpage.h \
+		ChatView.h \
+		MessageTextEdit.h \
+		clickedbtn.h \
+		clickedlabel.h \
 		TextBubble.h \
 		BubbleFrame.h \
 		PictureBubble.h \
@@ -1429,13 +1450,15 @@ build/obj/filetcpmgr.o: filetcpmgr.cpp filetcpmgr.h \
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/filetcpmgr.o filetcpmgr.cpp
 
 build/obj/findfaildlg.o: findfaildlg.cpp findfaildlg.h \
-		build/ui/ui_findfaildlg.h
+		build/ui/ui_findfaildlg.h \
+		clickedbtn.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/findfaildlg.o findfaildlg.cpp
 
 build/obj/findsuccessdlg.o: findsuccessdlg.cpp findsuccessdlg.h \
 		userdata.h \
 		global.h \
 		build/ui/ui_findsuccessdlg.h \
+		clickedbtn.h \
 		applyfriend.h \
 		clickedlabel.h \
 		friendlabel.h
@@ -1444,11 +1467,14 @@ build/obj/findsuccessdlg.o: findsuccessdlg.cpp findsuccessdlg.h \
 build/obj/friendinfopage.o: friendinfopage.cpp friendinfopage.h \
 		userdata.h \
 		global.h \
-		build/ui/ui_friendinfopage.h
+		build/ui/ui_friendinfopage.h \
+		clickedbtn.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/friendinfopage.o friendinfopage.cpp
 
 build/obj/friendlabel.o: friendlabel.cpp friendlabel.h \
-		build/ui/ui_friendlabel.h
+		build/ui/ui_friendlabel.h \
+		clickedlabel.h \
+		global.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/friendlabel.o friendlabel.cpp
 
 build/obj/global.o: global.cpp global.h
@@ -1490,6 +1516,7 @@ build/obj/loadingdlg.o: loadingdlg.cpp loadingdlg.h \
 build/obj/logindialog.o: logindialog.cpp logindialog.h \
 		global.h \
 		build/ui/ui_logindialog.h \
+		clickedlabel.h \
 		httpmgr.h \
 		singleton.h \
 		tcpmgr.h \
@@ -1531,6 +1558,8 @@ build/obj/mainwindow.o: mainwindow.cpp mainwindow.h \
 build/obj/registerdialog.o: registerdialog.cpp registerdialog.h \
 		global.h \
 		build/ui/ui_registerdialog.h \
+		timerbtn.h \
+		clickedlabel.h \
 		httpmgr.h \
 		singleton.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/registerdialog.o registerdialog.cpp
@@ -1538,6 +1567,7 @@ build/obj/registerdialog.o: registerdialog.cpp registerdialog.h \
 build/obj/resetdialog.o: resetdialog.cpp resetdialog.h \
 		global.h \
 		build/ui/ui_resetdialog.h \
+		timerbtn.h \
 		httpmgr.h \
 		singleton.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/resetdialog.o resetdialog.cpp
